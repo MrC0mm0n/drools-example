@@ -18,9 +18,16 @@ public class Main {
                 new Order("ORD-105", "Evan", CustomerTier.REGULAR, 40.00)
         );
 
-        System.out.println("=== Drools Order Discount Engine ===");
+        System.out.println("=== Step 1: discountKBase (discountKSession) ===");
         for (Order order : sampleOrders) {
-            discountService.applyDiscounts(order);
+            discountService.applyDiscountRules(order);
+            System.out.println(order);
+        }
+
+        System.out.println();
+        System.out.println("=== Step 2: shippingKBase (shippingKSession) ===");
+        for (Order order : sampleOrders) {
+            discountService.applyShippingRules(order);
             System.out.println(order);
         }
     }

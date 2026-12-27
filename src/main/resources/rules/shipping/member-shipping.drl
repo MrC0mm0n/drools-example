@@ -1,0 +1,15 @@
+package rules.shipping;
+
+import com.example.drools.model.Order;
+import com.example.drools.model.CustomerTier;
+
+rule "Free Shipping for Gold Members"
+    salience 10
+    no-loop true
+    when
+        $order : Order(tier == CustomerTier.GOLD, freeShipping == false)
+    then
+        modify($order) {
+            enableFreeShipping("Free Shipping (Gold Member perk)")
+        }
+end

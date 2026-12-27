@@ -7,6 +7,9 @@ import org.kie.api.runtime.KieSession;
 
 public class DiscountService {
 
+    public static final String DISCOUNT_KSESSION = "discountKSession";
+    public static final String SHIPPING_KSESSION = "shippingKSession";
+
     private final KieContainer kieContainer;
 
     public DiscountService() {
@@ -14,8 +17,22 @@ public class DiscountService {
         this.kieContainer = kieServices.getKieClasspathContainer();
     }
 
-    public Order applyDiscounts(Order order) {
-        KieSession kieSession = kieContainer.newKieSession("discountKSession");
+    public Order applyDiscountRules(Order order) {
+        return fireRules(DISCOUNT_KSESSION, order);
+    }
+
+    public Order applyShippingRules(Order order) {
+        return fireRules(SHIPPING_KSESSION, order);
+    }
+
+    public Order applyAllRules(Order order) {
+        applyDiscountRules(order);
+        applyShippingRules(order);
+        return order;
+    }
+
+    private Order fireRules(String sessionName, Order order) {
+        KieSession kieSession = kieContainer.newKieSession(sessionName);
         try {
             kieSession.insert(order);
             kieSession.fireAllRules();

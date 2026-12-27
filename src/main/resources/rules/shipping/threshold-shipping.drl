@@ -1,0 +1,14 @@
+package rules.shipping;
+
+import com.example.drools.model.Order;
+
+rule "Free Shipping for Final Total >= $75"
+    salience 10
+    no-loop true
+    when
+        $order : Order(finalAmount >= 75.0, freeShipping == false)
+    then
+        modify($order) {
+            enableFreeShipping("Free Shipping (final total >= $75)")
+        }
+end

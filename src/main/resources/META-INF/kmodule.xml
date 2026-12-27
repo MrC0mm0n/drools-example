@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kmodule xmlns="http://www.drools.org/xsd/kmodule">
-    <kbase name="discountKBase" packages="rules">
+    <kbase name="discountKBase" packages="rules.discount">
         <ksession name="discountKSession" type="stateful"/>
+    </kbase>
+
+    <kbase name="shippingKBase" packages="rules.shipping">
+        <ksession name="shippingKSession" type="stateful"/>
     </kbase>
 </kmodule>

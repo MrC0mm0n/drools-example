@@ -1,0 +1,17 @@
+package rules.discount;
+
+import com.example.drools.model.Order;
+
+rule "High Value Order Extra $25 Off"
+    salience 50
+    no-loop true
+    when
+        $order : Order(
+            originalAmount >= 500.0,
+            appliedRules not contains "High Value Order Bonus ($25 off >= $500)"
+        )
+    then
+        modify($order) {
+            addDiscount(25.0, "High Value Order Bonus ($25 off >= $500)")
+        }
+end
